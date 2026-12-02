@@ -162,7 +162,7 @@
 	"failure": null,
 	"usage": {
 		"contextTokens": 36851,
-		"cost": 0.026560250000000004,
+		"cost": 0.020878902876,
 		"unpriced": 0
 	},
 	"settings": {
