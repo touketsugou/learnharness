@@ -23,10 +23,10 @@ Settings are the server's settings. A change made in the app applies to the brow
 
 ## First build
 
-1. Install the web dependencies at the repository root, then vendor Mermaid into the package. Without this step Mermaid diagrams render as source code.
+1. Vendor Mermaid into the package. The script downloads a pinned version from the npm registry, so it needs npm and network access. Without this step Mermaid diagrams render as source code.
 
    ```bash
-   npm ci && ios/scripts/vendor-web.sh
+   ios/scripts/vendor-web.sh
    ```
 
 2. Open `ios/LearnHarness.xcodeproj`, pick the `LearnHarness` scheme and a simulator, and run. Simulator builds need no signing setup.
@@ -76,7 +76,7 @@ The app asks once for the **microphone** and **speech recognition** when you fir
 | `LHKit/` | Local Swift package: `LHAPI` (HTTP, SSE, contract models, settings, graph geometry), `LHCache` (offline copies), `LHRender` (Markdown, LaTeX, web cards, the theme in `Theme.swift`) |
 | `LHKit/Sources/LHRender/Resources/Fonts` | The desktop's three faces, registered at launch (`LHFonts.register()`), all under the SIL Open Font License (`OFL-*.txt`): CMU Serif Bold (copied from `../public/fonts`), JetBrains Mono and Source Sans 3 (variable fonts from github.com/google/fonts, `ofl/`) |
 | `Config/` | `Base.xcconfig`, `Local.example.xcconfig`, and the Debug-only ATS exception |
-| `scripts/vendor-web.sh` | Copies `mermaid.min.js` from `node_modules` into `LHRender` |
+| `scripts/vendor-web.sh` | Downloads `mermaid.min.js` (pinned to 11.17.0, from the npm registry) into `LHRender` |
 | `../build/icon.icon` | The app icon: the desktop app's Icon Composer document, referenced rather than copied, so a design change updates both apps |
 
 ## Look
