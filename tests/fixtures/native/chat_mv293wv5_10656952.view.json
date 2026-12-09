@@ -35,7 +35,8 @@
 		"coveredTokens": 0,
 		"uncoveredTokens": 758,
 		"running": false,
-		"lastFoldedAt": null
+		"lastFoldedAt": null,
+		"lastError": null
 	},
 	"messages": [
 		{

@@ -179,7 +179,8 @@
 		"coveredTokens": 0,
 		"uncoveredTokens": 6257,
 		"running": false,
-		"lastFoldedAt": null
+		"lastFoldedAt": null,
+		"lastError": null
 	},
 	"messages": [
 		{
