@@ -12,6 +12,13 @@ extension APIClient {
 		try await send(makeRequest("GET", "/api/settings"))
 	}
 
+	/// The version of the app serving this API (GET /api/version). Servers
+	/// older than the route answer 404, which throws.
+	public func serverVersion() async throws -> String {
+		struct Reply: Decodable { var version: String }
+		return try await get("/api/version", as: Reply.self).version
+	}
+
 	// MARK: Sessions
 
 	public func listChats() async throws -> [ChatListItem] {

@@ -116,3 +116,28 @@ struct UnauthorizedTests {
 		#expect(counter.value == 1)
 	}
 }
+
+/// Answers GET /api/version with a version; any other path with a 404.
+private final class VersionProtocol: URLProtocol {
+	override class func canInit(with request: URLRequest) -> Bool { true }
+	override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+	override func startLoading() {
+		let found = request.httpMethod == "GET" && request.url?.path == "/api/version"
+		let response = HTTPURLResponse(url: request.url!, statusCode: found ? 200 : 404, httpVersion: "HTTP/1.1", headerFields: ["Content-Type": "application/json"])!
+		client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+		client?.urlProtocol(self, didLoad: Data((found ? "{\"version\":\"0.8.0\"}" : "{\"error\":\"Not found\"}").utf8))
+		client?.urlProtocolDidFinishLoading(self)
+	}
+	override func stopLoading() {}
+}
+
+@Suite("Server version")
+struct ServerVersionTests {
+	@Test func readsTheVersionRoute() async throws {
+		let configuration = URLSessionConfiguration.ephemeral
+		configuration.protocolClasses = [VersionProtocol.self]
+		let client = APIClient(connection: ServerConnection(baseURL: URL(string: "https://lh.example")!, token: "t"),
+			session: URLSession(configuration: configuration))
+		#expect(try await client.serverVersion() == "0.8.0")
+	}
+}

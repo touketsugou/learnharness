@@ -28,15 +28,24 @@ struct DictationSettingsView: View {
 	}
 }
 
-/// The server this app talks to, and signing out.
+/// The server this app talks to, its version, and signing out.
 struct ServerView: View {
 	@Environment(AppModel.self) private var app
 	@State private var confirming = false
+	/// nil while loading; "—" when the version could not be fetched.
+	@State private var version: String?
 
 	var body: some View {
 		Form {
 			Section {
 				LabeledContent("Address", value: app.serverAddress ?? "—")
+				LabeledContent("Version") {
+					if let version {
+						Text(version)
+					} else {
+						ProgressView()
+					}
+				}
 			}
 			Section {
 				Button("Sign Out", role: .destructive) { confirming = true }
@@ -46,6 +55,17 @@ struct ServerView: View {
 		}
 		.navigationTitle("Server")
 		.lhScreen()
+		// Fetched on every visit; offline or an older server shows "—".
+		.task {
+			version = nil
+			guard let client = app.client else { version = "—"; return }
+			do {
+				version = try await client.serverVersion()
+			} catch is CancellationError {
+			} catch {
+				version = "—"
+			}
+		}
 		.confirmationDialog("Sign out of this server?", isPresented: $confirming, titleVisibility: .visible) {
 			Button("Sign Out", role: .destructive) { Task { await app.signOut() } }
 		}
