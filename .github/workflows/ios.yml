@@ -2,7 +2,7 @@ name: iOS
 
 on:
   push:
-    branches: [main]
+    branches: [main, feat/ios-app]
     paths:
       - "ios/**"
       - "tests/fixtures/native/**"
