@@ -49,12 +49,12 @@ export async function nativeUploadResponse(request: Request, options: { root?: s
 	if (files.reduce((total, file) => total + file.size, 0) > MAX_IMPORT_BYTES) {
 		return Response.json({ error: "Upload is too large. Max 25 MB per request." }, { status: 413 });
 	}
-	const folder = path.join(options.root ?? UPLOADS_DIR, monthFolder(options.now ?? new Date()));
+	const folder = path.join(/* turbopackIgnore: true */ options.root ?? UPLOADS_DIR, monthFolder(options.now ?? new Date()));
 	fs.mkdirSync(folder, { recursive: true, mode: 0o700 });
 	const result: NativeUploadResult = { files: [] };
 	for (const file of files) {
 		const name = safeUploadName(file.name);
-		const target = path.join(folder, `${randomUUID()}-${name}`);
+		const target = path.join(/* turbopackIgnore: true */ folder, `${randomUUID()}-${name}`);
 		const bytes = new Uint8Array(await file.arrayBuffer());
 		fs.writeFileSync(target, bytes, { mode: 0o600, flag: "wx" });
 		result.files.push({ name, path: target, bytes: bytes.byteLength });
